@@ -10,6 +10,10 @@
 /* #define HRML(k1,k2,k3,k4) &ht LSHFT k1  &ht LALT k2  &ht LCTRL k3  &ht LGUI k4 */
 /* #define HRMR(k1,k2,k3,k4) &ht RGUI k1  &ht RCTRL k2  &ht RALT k3  &ht RSHFT k4 */
 
+&lt { quick-tap-ms = <190>; };
+
+&mt { quick-tap-ms = <190>; };
+
 / {
     /* behaviors { */
     /*     ht: hold_tap { */
@@ -33,29 +37,41 @@
     combos {
         compatible = "zmk,combos";
 
-        left_boot {
-            bindings = <&bootloader>;
-            key-positions = <10 12 11 13>;
-        };
-
-        right_boot {
-            bindings = <&bootloader>;
-            key-positions = <16 17 18 19>;
-        };
-
-        Escape {
-            bindings = <&kp ESCAPE>;
-            key-positions = <16 17>;
-        };
-
-        CapsLock {
-            bindings = <&kp CAPS>;
-            key-positions = <12 13>;
-        };
-
         bluetoth {
-            bindings = <&lt 5 DEL>;
+            bindings = <&lt 4 DEL>;
             key-positions = <31 32>;
+            layers = <0 3>;
+            require-prior-idle-ms = <500>;
+        };
+
+        cmd_r {
+            bindings = <&kp LG(R)>;
+            key-positions = <13 3>;
+            layers = <0>;
+            timeout-ms = <30>;
+            require-prior-idle-ms = <500>;
+        };
+
+        cmd_v {
+            bindings = <&kp LG(V)>;
+            key-positions = <13 23>;
+            layers = <0>;
+            timeout-ms = <30>;
+            require-prior-idle-ms = <500>;
+        };
+    };
+
+    behaviors {
+        hm: home_row_mod {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HM";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <185>;
+            require-prior-idle-ms = <120>;
+            flavor = "balanced";
         };
     };
 
@@ -64,55 +80,46 @@
 
         default_layer {
             bindings = <
-&kp Q        &kp W           &kp E        &kp R            &kp T          &kp Y      &kp U            &kp I                &kp O              &kp P
-&mt LSHFT A  &mt LEFT_ALT S  &mt LCTRL D  &mt LGUI F       &kp G          &kp H      &mt RIGHT_GUI J  &mt RIGHT_CONTROL K  &mt LEFT_ALT L     &mt RSHIFT SEMICOLON
-&kp Z        &kp X           &kp C        &kp V            &kp B          &kp N      &kp M            &kp COMMA            &mt RIGHT_ALT DOT  &kp FSLH
-                                          &lt 4 BACKSPACE  &lt 3 SPACE    &lt 1 TAB  &lt 2 ENTER
+&kp Q        &kp W           &kp E        &kp R            &kp T                     &kp Y      &kp U            &kp I                &kp O            &kp P
+&hm LSHFT A  &hm LEFT_ALT S  &hm LCTRL D  &hm LGUI F       &kp G                     &kp H      &hm RIGHT_GUI J  &hm RIGHT_CONTROL K  &hm RIGHT_ALT L  &hm RSHIFT SEMICOLON
+&kp Z        &kp X           &kp C        &kp V            &kp B                     &kp N      &kp M            &kp COMMA            &kp DOT          &kp FSLH
+                                          &lt 1 BACKSPACE  &mt LC(LS(LALT)) SPACE    &lt 3 TAB  &lt 2 ENTER
             >;
         };
 
-        layer_1 {
+        lower_layer {
             bindings = <
-&kp EQUAL  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0      &kp HOME     &kp PAGE_DOWN         &kp PAGE_UP        &kp END                   &kp INS
-&kp MINUS  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp APOSTROPHE    &kp LEFT     &mt RIGHT_SHIFT DOWN  &mt RCTRL UP       &mt LEFT_ALT RIGHT        &mt RIGHT_WIN DELETE
-&kp GRAVE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp BACKSLASH     &kp K_CMENU  &kp LEFT_BRACKET      &kp RIGHT_BRACKET  &mt RIGHT_ALT LEFT_BRACE  &kp RIGHT_BRACE
-                                       &trans        &trans            &none        &trans
+&kp EXCL        &kp AT          &kp HASH         &kp DLLR        &kp PRCNT    &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR   &kp RPAR
+&hm LSHFT PIPE  &hm LALT MINUS  &hm LCTRL EQUAL  &hm LGUI UNDER  &kp PLUS     &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp BSLH
+&kp TILDE       &kp LBKT        &kp RBKT         &kp DQT         &trans       &trans     &kp PG_DN  &kp PG_UP  &kp HOME   &kp END
+                                                 &trans          &kp ESC      &kp GRAVE  &kp SQT
             >;
         };
 
-        layer_2 {
+        raise_layer {
             bindings = <
-&kp PRINTSCREEN  &kp F7  &kp F8  &kp F9    &kp F10    &trans  &trans           &trans     &trans         &trans
-&kp SCROLLLOCK   &kp F4  &kp F5  &kp F6    &kp F11    &trans  &kp RIGHT_SHIFT  &kp RCTRL  &kp LEFT_ALT   &kp RIGHT_WIN
-&kp PAUSE_BREAK  &kp F1  &kp F2  &kp F3    &kp F12    &trans  &trans           &trans     &kp RIGHT_ALT  &trans
-                                 &kp CAPS  &kp ESC    &trans  &none
+&kp F1        &kp F2       &kp F3        &kp F4       &kp F5        &kp F6  &kp F7       &kp F8        &kp F9       &kp F10
+&hm LSHFT N1  &hm LALT N2  &hm LCTRL N3  &hm LGUI N4  &kp N5        &kp N6  &hm RGUI N7  &hm RCTRL N8  &hm RALT N9  &hm RSHFT N0
+&trans        &trans       &kp LBKT      &kp RBKT     &trans        &trans  &kp LBRC     &kp RBRC      &kp F11      &kp F12
+                                         &lt 3 ESC    &caps_word    &trans  &none
             >;
         };
 
-        layer_3 {
+        mouse_layer {
             bindings = <
-&kp C_BRI_UP   &trans        &kp C_FF          &kp C_NEXT               &kp C_VOL_UP    &kp HOME    &kp PAGE_DOWN  &kp PAGE_UP  &kp END      &kp INS
-&kp LEFT_WIN   &kp LEFT_ALT  &mt RCTRL C_STOP  &mt LSHIFT C_PLAY_PAUSE  &kp C_MUTE      &kp LEFT    &kp DOWN       &kp UP       &kp RIGHT    &kp DELETE
-&kp C_BRI_DEC  &trans        &kp C_RW          &kp C_PREV               &kp C_VOL_DN    &kp K_UNDO  &kp K_CUT      &kp K_COPY   &kp K_PASTE  &kp C_AC_SEARCH
-                                               &trans                   &none           &trans      &trans
+&trans     &kp C_BRI_UP  &kp C_VOL_UP      &kp C_NEXT     &trans      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &kp C_MENU
+&kp LSHFT  &kp LEFT_ALT  &mt LCTRL C_MUTE  &mt LGUI C_PP  &kp LGUI    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &mkp MCLK
+&trans     &kp C_BRI_DN  &kp C_VOL_DN      &kp C_PREV     &trans      &trans          &trans          &trans        &trans           &trans
+                                           &none          &trans      &mkp RCLK       &mkp LCLK
             >;
         };
 
-        layer_4 {
+        bt_layer {
             bindings = <
-&trans        &trans        &trans     &trans          &trans    &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &kp C_MENU
-&kp LEFT_WIN  &kp LEFT_ALT  &kp LCTRL  &kp LEFT_SHIFT  &trans    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &mkp MCLK
-&trans        &trans        &trans     &trans          &trans    &trans          &trans          &trans        &trans           &trans
-                                       &none           &trans    &mkp LCLK       &mkp RCLK
-            >;
-        };
-
-        layer_5 {
-            bindings = <
-&bt BT_SEL 0    &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4     &trans  &trans  &trans  &trans  &trans
-&bt BT_CLR_ALL  &trans         &bt BT_PRV     &bt BT_NXT     &bt BT_CLR       &trans  &trans  &trans  &trans  &trans
-&bt BT_DISC 0   &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4    &trans  &trans  &trans  &trans  &trans
-                                              &trans         &none            &none   &trans
+&bt BT_SEL 0    &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4     &trans     &trans                &trans                &trans                &trans
+&bt BT_CLR_ALL  &trans         &trans         &trans         &bt BT_CLR       &kp GLOBE  &kp LA(LC(LS(LGUI)))  &kp LA(LC(LS(RGUI)))  &kp LA(LC(LS(RALT)))  &kp CAPS
+&bt BT_DISC 0   &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4    &trans     &trans                &trans                &trans                &trans
+                                              &trans         &none            &none      &trans
             >;
         };
     };
