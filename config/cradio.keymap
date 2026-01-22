@@ -64,7 +64,7 @@
         };
 
         left_enter {
-            bindings = <&none>;
+            bindings = <&kp ENTER>;
             key-positions = <11 13>;
             timeout-ms = <30>;
             require-prior-idle-ms = <300>;
@@ -102,7 +102,7 @@
             bindings = <
 &kp EXCL        &kp AT          &kp HASH         &kp DLLR        &kp PRCNT    &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR   &kp RPAR
 &hm LSHFT PIPE  &hm LALT MINUS  &hm LCTRL EQUAL  &hm LGUI UNDER  &kp PLUS     &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp BSLH
-&kp TILDE       &kp LBKT        &kp RBKT         &kp DQT         &trans       &trans     &kp PG_DN  &kp PG_UP  &kp HOME   &kp END
+&kp TILDE       &kp LBKT        &kp RBKT         &kp DQT         &kp ESC      &trans     &kp PG_DN  &kp PG_UP  &kp HOME   &kp END
                                                  &trans          &kp ESC      &kp GRAVE  &kp SQT
             >;
         };
@@ -111,26 +111,26 @@
             bindings = <
 &kp F1        &kp F2       &kp F3        &kp F4       &kp F5        &kp F6  &kp F7       &kp F8        &kp F9       &kp F10
 &hm LSHFT N1  &hm LALT N2  &hm LCTRL N3  &hm LGUI N4  &kp N5        &kp N6  &hm RGUI N7  &hm RCTRL N8  &hm RALT N9  &hm RSHFT N0
-&trans        &trans       &kp LBKT      &kp RBKT     &trans        &trans  &kp LBRC     &kp RBRC      &kp F11      &kp F12
+&kp LPAR      &kp RPAR     &kp LBKT      &kp RBKT     &trans        &trans  &kp LBRC     &kp RBRC      &kp F11      &kp F12
                                          &lt 3 ESC    &caps_word    &trans  &none
             >;
         };
 
         mouse_layer {
             bindings = <
-&trans     &kp C_BRI_UP  &kp C_VOL_UP      &kp C_NEXT     &trans      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &kp C_MENU
-&kp LSHFT  &kp LEFT_ALT  &mt LCTRL C_MUTE  &mt LGUI C_PP  &kp LGUI    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &mkp MCLK
-&trans     &kp C_BRI_DN  &kp C_VOL_DN      &kp C_PREV     &trans      &trans          &mkp LCLK       &mkp RCLK     &trans           &trans
-                                           &none          &trans      &mkp RCLK       &mkp LCLK
+&kp CLCK                              &kp C_BRI_UP  &kp C_VOL_UP      &kp C_NEXT     &trans      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &kp C_MENU
+&kp LSHFT                             &kp LEFT_ALT  &mt LCTRL C_MUTE  &mt LGUI C_PP  &kp LGUI    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &mkp MCLK
+&kp C_AC_NEXT_KEYBOARD_LAYOUT_SELECT  &kp C_BRI_DN  &kp C_VOL_DN      &kp C_PREV     &trans      &trans          &mkp LCLK       &mkp RCLK     &trans           &trans
+                                                                      &none          &trans      &mkp RCLK       &mkp LCLK
             >;
         };
 
         bt_layer {
             bindings = <
-&bt BT_SEL 0    &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4     &trans     &trans                &trans                &trans                &trans
-&bt BT_CLR_ALL  &trans         &trans         &trans         &bt BT_CLR       &kp GLOBE  &kp LA(LC(LS(LGUI)))  &kp LA(LC(LS(RGUI)))  &kp LA(LC(LS(RALT)))  &kp CAPS
-&bt BT_DISC 0   &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4    &trans     &trans                &trans                &trans                &trans
-                                              &trans         &none            &none      &trans
+&bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4     &trans     &trans                &trans                &trans                &trans
+&kp CAPSLOCK   &trans         &trans         &trans         &bt BT_CLR       &kp GLOBE  &kp LA(LC(LS(LGUI)))  &kp LA(LC(LS(RGUI)))  &kp LA(LC(LS(RALT)))  &trans
+&bt BT_DISC 0  &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4    &trans     &trans                &trans                &trans                &trans
+                                             &trans         &none            &none      &trans
             >;
         };
     };
